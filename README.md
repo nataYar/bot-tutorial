@@ -1,9 +1,9 @@
 # Bot tutorial
 
-Phone-first training app for people who run two robotic arms on a tabletop bench.
+Phone-first training app for people who run two follower arms from the master arms on a static station.
 
-The table and both arms stay on screen. Trainees match a generated scene description, then work three instruction lists. The description locks after the first episode they pass. The lists stay editable. Finished steps turn gray. Lists one and two end by putting the objects back to that description. Arms in home point straight, fold twice, and point straight again.
+The table and both follower arms stay on screen. The left grip (A, esc) and the right grip (B, C) pop up together from the bottom. Trainees press and hold A to start, pause, or resume, esc to cancel, B to pass, and C to fail. The scene description locks after the first episode they pass. The lists stay editable.
 
 Repository: https://github.com/nataYar/bot-tutorial
 
-Lesson rules for anyone building this app live in `.cursor/skills/bench-training/`.
+Lesson rules live in `.cursor/skills/bench-training/`.
