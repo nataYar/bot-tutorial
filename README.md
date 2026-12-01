@@ -2,7 +2,7 @@
 
 Phone-first training app for people who run two robotic arms on a tabletop bench.
 
-Trainees match a generated scene by placing the objects, on the real table and in the app. They then learn arm poses and the operator GUI: three instruction lists, when to save an episode, and the difference between a saved episode, a failed episode, and a cancelled episode. The scene locks after the first episode they pass, and lists one and two end with a reset to that initial setup.
+The table and both arms stay on screen. Trainees match a generated scene description, then work three instruction lists. The description locks after the first episode they pass. The lists stay editable. Finished steps turn gray. Lists one and two end by putting the objects back to that description. Arms in home point straight, fold twice, and point straight again.
 
 Repository: https://github.com/nataYar/bot-tutorial
 
