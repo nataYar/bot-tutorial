@@ -2,14 +2,36 @@
 
 Source: trainee workflow for tabletop dual-arm tasks, plus the footwear-care operator screens. Teach these rules. Do not fill gaps with guesses.
 
+## Scene setup
+
+The scene is generated. The trainee sets the objects the way that scene asks, on the real table. The phone app repeats the same setup: it shows the generated layout and the trainee places each object on the table graphic to match.
+
+- The scene stays unlocked until the trainee passes the first recorded episode for this scene. Failed and cancelled episodes leave it unlocked.
+- After that passed episode, scene setup is locked for editing until the first instruction list ends.
+- At the end of instruction list 1, and again at the end of instruction list 2, prompt a reset to the initial generated setup so the next list starts fresh.
+- List 3 was not given a reset prompt.
+
+## When to save
+
+Save an episode at a save point. There is no required duration.
+
+| Save point | Meaning |
+| --- | --- |
+| Meaningful progress | A real bit of the step is done. |
+| Before a likely difficult subsection | Split the hard part into the next episode. |
+| Strategy change | The next action is a different kind of move. |
+| Natural chunk of about 3 minutes | A comfortable break. Not a maximum and not a quota. |
+
+If a take runs long: leave the arms `hanging`, do not fold them, press A to stop, then B to save.
+
 ## Episode outcomes
 
 | Outcome | When | Arms | What the trainee does |
 | --- | --- | --- | --- |
-| Saved, in time | Step finished within about 3 minutes | Stay as the step left them, then follow the next choice | A stops the recording. B saves it. |
-| Saved, long | Episode reaches about 3 minutes | `hanging`, not `folded` | A stops. B saves. Then continue this step or advance. |
-| Failed | A prop is damaged, or it fell on the floor and is unreachable | `hanging`, not `folded` | Press C. A red circle appears at the top right. Do it by hand becomes available only after this failed try. |
-| Cancelled | Scene setup is wrong, props are wrong, or a person entered the frame | Unspecified | Cancel is not a fail and is not a red circle. The cancel control is still unnamed. |
+| Saved | A save point from the table above | Stay as the step left them, unless the take ran long | A stops the recording. B saves it. Passing the first one for this scene locks setup for the rest of list 1. |
+| Saved, long | The take ran long past a natural chunk | `hanging`, not `folded` | A stops. B saves. Then continue this step or advance. |
+| Failed | A prop is damaged, or it fell on the floor and is unreachable | `hanging`, not `folded` | Press C. A red circle appears at the top right. Do it by hand becomes available only after this failed try. Scene stays unlocked if no episode has passed yet. |
+| Cancelled | Scene setup is wrong, props are wrong, or a person entered the frame | Unspecified | Cancel is not a fail and is not a red circle. The cancel control is still unnamed. Scene stays unlocked if no episode has passed yet. |
 
 ## After a save
 
@@ -55,5 +77,6 @@ Do not write lesson answers for these until they are confirmed:
 
 - The control that cancels an episode.
 - The exact choices shown after the red fail circle, beyond do-it-by-hand.
+- Whether scene setup locks again inside list 2 and list 3 after a passed episode, or only during list 1.
 - Whether folded is a third pose the art must draw, or only a forbidden action during a long or failed episode.
 - What the blue circles next to the episode count mean.
